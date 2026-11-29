@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="css/calendar.css">
 <link rel="stylesheet" href="css/components.css">
 <link rel="stylesheet" href="css/fit.css">
+<link rel="stylesheet" href="css/quicknotes.css">
 <link rel="stylesheet" href="css/responsive.css">
 </head>
 
@@ -31,7 +32,7 @@
     </div>
   </aside>
 
-  <main class="main">
+  <main class="main" id="calmain">
 
     <!-- LỊCH THÁNG -->
     <section>
@@ -49,6 +50,7 @@
     <!-- THANH CHI TIẾT NGÀY: nằm ngang, dưới chân lịch -->
     <section class="panel" id="panel"></section>
   </main>
+  <main class="main" id="qnmain" hidden></main>
 </div>
 
 <dialog id="dlg">
@@ -73,6 +75,7 @@
 <script src="js/quicknote.js"></script>
 <script src="js/backup.js"></script>
 <script src="js/reminders.js"></script>
+<script src="js/quicknotes.js"></script>
 <script src="js/main.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
