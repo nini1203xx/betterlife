@@ -1,0 +1,23 @@
+/* theme.css — Nền xanh dương có mây. Màu do js/theme.js điều chỉnh (độ đậm + tông màu) */
+
+/* Màu mặc định (nếu JS chưa chạy); JS sẽ ghi đè 3 giá trị này */
+:root{--sky1:hsl(215 70% 91%);--sky2:hsl(215 70% 83%);--sky3:hsl(215 70% 75%)}
+
+body{
+  background:
+    radial-gradient(ellipse 260px 70px at 16% 20%,rgba(255,255,255,.65),transparent 72%),   /* các đám mây mờ */
+    radial-gradient(ellipse 340px 90px at 80% 12%,rgba(255,255,255,.55),transparent 72%),
+    radial-gradient(ellipse 300px 80px at 58% 64%,rgba(255,255,255,.40),transparent 72%),
+    radial-gradient(ellipse 380px 100px at 8% 82%,rgba(255,255,255,.50),transparent 72%),
+    linear-gradient(160deg,var(--sky1),var(--sky2) 55%,var(--sky3));                        /* bầu trời */
+  background-attachment:fixed;
+}
+
+/* Đáy khung chi tiết: hàng mây trắng thay cho rừng thông (lặp ngang) */
+.panel::after{
+  height:56px;opacity:.95;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 100'%3E%3Cg fill='%23ffffff' opacity='.55'%3E%3Ccircle cx='40' cy='78' r='22'/%3E%3Ccircle cx='68' cy='66' r='28'/%3E%3Ccircle cx='102' cy='80' r='20'/%3E%3Crect x='28' y='78' width='88' height='22' rx='11'/%3E%3C/g%3E%3Cg fill='%23ffffff' opacity='.9'%3E%3Ccircle cx='190' cy='82' r='20'/%3E%3Ccircle cx='218' cy='68' r='30'/%3E%3Ccircle cx='254' cy='82' r='22'/%3E%3Crect x='170' y='82' width='106' height='18' rx='9'/%3E%3C/g%3E%3C/svg%3E") repeat-x bottom/auto 100%;
+}
+
+/* Thanh trượt trong hộp "Giao diện" */
+#tdlg input[type=range]{width:100%;margin:6px 0 14px}
