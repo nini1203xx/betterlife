@@ -37,11 +37,34 @@ function qnCols(){
   const fmt=t=>{const d=new Date(t);return d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()};
   $('#qcols').innerHTML=q.groups.map(g=>{
     const ns=q.notes.filter(n=>n.gid===g.id&&(!kw||qnNorm(n.title+' '+n.body).includes(kw))).sort((a,b)=>b.ts-a.ts);
-    return `<div class="qcol"><div class="qch"><b data-g="${g.id}" title="Bấm để đổi tên hoặc xóa nhóm">${esc(g.name)}</b><span>${ns.length}</span></div>
+        return `<div class="qcol" data-col="${g.id}"><div class="qch" draggable="true" data-gh="${g.id}"><b data-g="${g.id}" title="Bấm để đổi tên hoặc xóa nhóm">${esc(g.name)}</b><span class="qr"><button class="qmv" data-mv="${g.id}|-1" title="Chuyển sang trái">‹</button><button class="qmv" data-mv="${g.id}|1" title="Chuyển sang phải">›</button><em>${ns.length}</em></span></div>
       <div class="qlist">${ns.map(n=>`<div class="qcard" data-n="${n.id}"><b>${esc(n.title||'Không tiêu đề')}</b><p>${esc(n.body)}</p><small>${fmt(n.ts)}</small></div>`).join('')||'<div class="mut">Chưa có ghi chú</div>'}</div></div>`;
   }).join('')||'<div class="mut">Chưa có nhóm nào. Bấm "+ Thêm nhóm".</div>';
 
   document.querySelectorAll('#qcols [data-n]').forEach(el=>el.onclick=()=>qnEdit(el.dataset.n));
+  
+  // Đổi chỗ nhóm bằng nút ‹ ›
+  document.querySelectorAll('#qcols [data-mv]').forEach(el=>el.onclick=()=>{
+    const [id,dir]=el.dataset.mv.split('|'),i=q.groups.findIndex(x=>x.id===id),j=i+Number(dir);
+    if(j<0||j>=q.groups.length)return;
+    q.groups.splice(j,0,q.groups.splice(i,1)[0]);
+    save();qnCols();
+  });
+  // Đổi chỗ nhóm bằng kéo thả tiêu đề (máy tính): thả lên cột nào thì lấy chỗ của cột đó
+  let dragId=null;
+  document.querySelectorAll('#qcols [data-gh]').forEach(h=>h.ondragstart=e=>{dragId=h.dataset.gh;e.dataTransfer.setData('text/plain',dragId)});
+  document.querySelectorAll('#qcols .qcol').forEach(c=>{
+    c.ondragover=e=>{if(dragId){e.preventDefault();c.classList.add('over')}};
+    c.ondragleave=()=>c.classList.remove('over');
+    c.ondrop=e=>{
+      e.preventDefault();c.classList.remove('over');
+      const from=q.groups.findIndex(x=>x.id===dragId),to=q.groups.findIndex(x=>x.id===c.dataset.col);
+      dragId=null;
+      if(from<0||to<0||from===to)return;
+      q.groups.splice(to,0,q.groups.splice(from,1)[0]);
+      save();qnCols();
+    };
+  });
   document.querySelectorAll('#qcols [data-g]').forEach(el=>el.onclick=()=>{      // đổi tên / xóa nhóm
     const g=q.groups.find(x=>x.id===el.dataset.g);
     const v=prompt('Đổi tên nhóm (xóa hết chữ để xóa nhóm):',g.name);
