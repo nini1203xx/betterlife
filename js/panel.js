@@ -1,6 +1,7 @@
 // panel.js — Thanh chi tiết ngày (nằm ngang dưới lịch): việc, lịch hẹn, ghi chú, nhật ký
 
 function drawPanel(){
+  if(tab==='qn'){drawQN();return}
   const p=$('#panel'),d=new Date(sel+'T00:00');
   const thu=['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'][d.getDay()];
   const head=`<h2>${thu}, ${d.getDate()}/${d.getMonth()+1}</h2><div class="mut">${NAV.find(n=>n[0]===tab)[2]} · Âm lịch ${lunarOf(d).d}/${lunarOf(d).m}${holidayOf(d)?' · '+esc(holidayOf(d).t):''}</div>`;
