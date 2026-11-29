@@ -1,0 +1,28 @@
+/* quicknotes.css — Trang Quick Note: các cột nhóm và thẻ ghi chú */
+
+[hidden]{display:none!important}          /* để thuộc tính hidden luôn có tác dụng */
+
+#qnmain{display:flex;flex-direction:column;gap:12px}
+.qh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.qh h1{margin:0;font-size:30px;font-weight:800}
+.qh2{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.qh2 input{width:min(320px,100%);border-radius:99px;padding:8px 14px}
+
+.qcols{display:flex;gap:18px;overflow-x:auto;align-items:stretch;padding-bottom:6px;min-height:380px}
+.qcol{flex:0 0 300px;display:flex;flex-direction:column;min-height:0}
+.qch{display:flex;justify-content:space-between;align-items:center;padding:6px 4px 8px;font-size:13px}
+.qch b{cursor:pointer}
+.qch span{color:var(--mut);font-size:12px}
+.qlist{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:2px 4px 8px 0;scrollbar-width:thin}
+.qcard{background:#fff;border-radius:14px;padding:14px;box-shadow:0 1px 4px #0001;cursor:pointer}
+.qcard:hover{box-shadow:0 2px 8px #0002}
+.qcard b{font-size:13px}
+.qcard p{margin:6px 0;font-size:12px;color:var(--mut);white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.qcard small{font-size:11px;color:var(--mut)}
+
+/* Máy tính: trang vừa khít màn hình, mỗi cột tự cuộn dọc */
+@media(min-width:1001px){
+  #qnmain{height:100vh;height:100dvh;min-height:0;overflow:hidden}
+  .qcols{flex:1;min-height:0}
+}
+@media(max-width:760px){.qcol{flex-basis:260px}.qh h1{font-size:24px}}
