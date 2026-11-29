@@ -26,3 +26,10 @@
   .qcols{flex:1;min-height:0}
 }
 @media(max-width:760px){.qcol{flex-basis:260px}.qh h1{font-size:24px}}
+/* Đổi chỗ nhóm: nút ‹ › và kéo thả tiêu đề */
+.qch{cursor:grab}
+.qr{display:flex;align-items:center;gap:2px}
+.qr em{font-style:normal;margin-left:4px}
+.qmv{border:0;background:none;color:var(--mut);padding:0 6px;font-size:16px;line-height:1;cursor:pointer;opacity:.5;border-radius:8px}
+.qmv:hover{opacity:1;background:rgba(0,0,0,.06)}
+.qcol.over{outline:2px dashed var(--mut);outline-offset:4px;border-radius:12px}
