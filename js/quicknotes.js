@@ -34,7 +34,7 @@ function drawQN(){
 // Vẽ các cột (nhóm) và thẻ ghi chú
 function qnCols(){
   const q=qnEnsure(),kw=qnNorm(qnSearch);
-  const fmt=t=>{const d=new Date(t);return d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()};
+  const fmt=t=>{const d=new Date(t);return d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()+' · '+pad(d.getHours())+':'+pad(d.getMinutes())};
   $('#qcols').innerHTML=q.groups.map(g=>{
     const ns=q.notes.filter(n=>n.gid===g.id&&(!kw||qnNorm(n.title+' '+n.body).includes(kw))).sort((a,b)=>b.ts-a.ts);
         return `<div class="qcol" data-col="${g.id}"><div class="qch" draggable="true" data-gh="${g.id}"><b data-g="${g.id}" title="Bấm để đổi tên hoặc xóa nhóm">${esc(g.name)}</b><span class="qr"><button class="qmv" data-mv="${g.id}|-1" title="Chuyển sang trái">‹</button><button class="qmv" data-mv="${g.id}|1" title="Chuyển sang phải">›</button><em>${ns.length}</em></span></div>
